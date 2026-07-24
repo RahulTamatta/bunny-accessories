@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="image.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny - Premium Mobile Accessories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bunny-red': '#B22222', // Deep red from logo border
+                        'bunny-gold': '#DAA520', // Golden yellow from text/crown
+                        'bunny-brown': '#4A3020', // Dark brown background texture
+                        'bunny-dark': '#2A1B12',
+                        'bunny-light': '#F5E6D3',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Roboto', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'texture-pattern': "url('data:image/svg+xml,%3Csvg width=\\'20\\' height=\\'20\\' viewBox=\\'0 0 20 20\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'%23000000\\' fill-opacity=\\'0.05\\' fill-rule=\\'evenodd\\'%3E%3Ccircle cx=\\'3\\' cy=\\'3\\' r=\\'3\\'/%3E%3Ccircle cx=\\'13\\' cy=\\'13\\' r=\\'3\\'/%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for smooth scrolling and animations */
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #4A3020 0%, #2A1B12 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(to right, #F5D76E, #DAA520, #F5D76E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(218, 165, 32, 0.15); /* Gold shadow tint */
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-bunny-light antialiased">
+
+    <nav class="bg-bunny-dark text-bunny-light sticky top-0 z-50 shadow-lg border-b-2 border-bunny-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <!-- Placeholder for Logo if they want an actual image tag later, using text for now to match theme -->
+                    <div class="w-12 h-12 rounded-full border-2 border-bunny-gold flex items-center justify-center bg-bunny-red overflow-hidden">
+                         <img src="image.png" alt="Bunny Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="font-serif font-bold text-2xl tracking-wider gold-text-gradient uppercase">Bunny</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="hover:text-bunny-gold transition duration-300 font-medium">Home</a>
+                    <a href="#products" class="hover:text-bunny-gold transition duration-300 font-medium">Collections</a>
+                    <a href="#quality" class="hover:text-bunny-gold transition duration-300 font-medium">Our Promise</a>
+                    <a href="https://wa.me/919222220201" target="_blank" class="bg-bunny-red hover:bg-red-800 text-white px-6 py-2 rounded-full font-bold transition duration-300 shadow-md border border-bunny-gold">
+                        <i class="fab fa-whatsapp mr-2"></i> Contact Us
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-bunny-gold hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-bunny-dark border-t border-bunny-brown pb-4">
+            <a href="#home" class="block px-4 py-3 text-bunny-light hover:bg-bunny-brown hover:text-bunny-gold">Home</a>
+            <a href="#products" class="block px-4 py-3 text-bunny-light hover:bg-bunny-brown hover:text-bunny-gold">Collections</a>
+            <a href="#quality" class="block px-4 py-3 text-bunny-light hover:bg-bunny-brown hover:text-bunny-gold">Our Promise</a>
+            <div class="px-4 pt-4">
+                 <a href="https://wa.me/919222220201" target="_blank" class="block text-center bg-bunny-red text-white px-6 py-3 rounded-md font-bold border border-bunny-gold">
+                    <i class="fab fa-whatsapp mr-2"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-gradient relative overflow-hidden text-center py-24 lg:py-32 bg-texture-pattern">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 left-0 w-full h-2 bg-bunny-gold"></div>
+        <div class="absolute bottom-0 left-0 w-full h-2 bg-bunny-gold"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <div class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-bunny-gold shadow-[0_0_30px_rgba(218,165,32,0.5)] mb-8 overflow-hidden bg-white">
+                <img src="image.png" alt="Bunny Crown Logo" class="w-full h-full object-cover">
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 uppercase tracking-widest drop-shadow-lg">
+                <span class="gold-text-gradient">Bunny</span> Accessories
+            </h1>
+            
+            <div class="bg-bunny-red/90 border-2 border-bunny-gold rounded-lg px-6 py-4 inline-block mb-10 shadow-xl backdrop-blur-sm">
+                <p class="text-xl md:text-2xl font-serif font-bold text-white uppercase tracking-wider">
+                    "Don't compare the price, Compare the quality"
+                </p>
+            </div>
+            
+            <p class="text-bunny-light text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+                Discover our premium curated collection of smartwatches, high-fidelity headphones, and unique accessories designed to elevate your lifestyle.
+            </p>
+            
+            <a href="#products" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-bunny-dark bg-bunny-gold rounded-full hover:bg-yellow-400 hover:shadow-lg transition-all duration-300 uppercase tracking-wide">
+                Explore Collection
+                <i class="fas fa-chevron-down ml-3"></i>
+            </a>
+        </div>
+    </header>
+
+    <section id="products" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-bunny-dark mb-4">Our Premium Collection</h2>
+                <div class="w-24 h-1 bg-bunny-red mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Curated selections that blend superior build quality with exceptional design.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg group">
+                    <div class="relative h-80 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="image copy.png" alt="Premium Accessories" class="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-bunny-gold text-bunny-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Premium</div>
+                    </div>
+                    <div class="p-8 border-t border-gray-100">
+                        <h3 class="text-2xl font-bold text-bunny-dark mb-2 font-serif">Premium Earbuds</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">High fidelity audio with premium design and comfortable fit.</p>
+                        <a href="https://wa.me/919222220201?text=I'm%20interested%20in%20Premium%20Earbuds" target="_blank" class="block w-full text-center bg-bunny-dark hover:bg-black text-bunny-gold border border-bunny-gold py-3 rounded-lg font-bold transition duration-300">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg group">
+                    <div class="relative h-80 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="image copy 2.png" alt="Premium Smartwatch" class="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 border-t border-gray-100">
+                        <h3 class="text-2xl font-bold text-bunny-dark mb-2 font-serif">Elite Smartwatch Series</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Experience elegance and technology combined with multiple strap options.</p>
+                        <a href="https://wa.me/919222220201?text=I'm%20interested%20in%20Elite%20Smartwatch" target="_blank" class="block w-full text-center bg-bunny-dark hover:bg-black text-bunny-gold border border-bunny-gold py-3 rounded-lg font-bold transition duration-300">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg group">
+                    <div class="relative h-80 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="image copy 3.png" alt="Wireless Over-Ear" class="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 border-t border-gray-100">
+                        <h3 class="text-2xl font-bold text-bunny-dark mb-2 font-serif">Wireless Headphones</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Immerse yourself in high-fidelity audio with a comfortable over-ear design.</p>
+                        <a href="https://wa.me/919222220201?text=I'm%20interested%20in%20Wireless%20Headphones" target="_blank" class="block w-full text-center bg-bunny-dark hover:bg-black text-bunny-gold border border-bunny-gold py-3 rounded-lg font-bold transition duration-300">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg group">
+                    <div class="relative h-80 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="image copy 4.png" alt="Protective Case" class="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 border-t border-gray-100">
+                        <h3 class="text-2xl font-bold text-bunny-dark mb-2 font-serif">Designer Cases & Charms</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Add personality to your gear with our unique, high-quality protective cases.</p>
+                        <a href="https://wa.me/919222220201?text=I'm%20interested%20in%20Designer%20Cases" target="_blank" class="block w-full text-center bg-bunny-dark hover:bg-black text-bunny-gold border border-bunny-gold py-3 rounded-lg font-bold transition duration-300">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg group">
+                    <div class="relative h-80 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="image copy 5.png" alt="Bluetooth Audio" class="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 border-t border-gray-100">
+                        <h3 class="text-2xl font-bold text-bunny-dark mb-2 font-serif">Bluetooth Audio Sets</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Clear sound, noise isolation, and long-lasting battery life for your daily commute.</p>
+                        <a href="https://wa.me/919222220201?text=I'm%20interested%20in%20Bluetooth%20Audio" target="_blank" class="block w-full text-center bg-bunny-dark hover:bg-black text-bunny-gold border border-bunny-gold py-3 rounded-lg font-bold transition duration-300">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg group">
+                    <div class="relative h-80 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="image copy 6.png" alt="Luxury Accessories" class="object-cover h-full w-full group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 border-t border-gray-100">
+                        <h3 class="text-2xl font-bold text-bunny-dark mb-2 font-serif">Luxury Mobile Stand</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">An essential desk companion that brings aesthetic value and practical utility.</p>
+                        <a href="https://wa.me/919222220201?text=I'm%20interested%20in%20Luxury%20Stand" target="_blank" class="block w-full text-center bg-bunny-dark hover:bg-black text-bunny-gold border border-bunny-gold py-3 rounded-lg font-bold transition duration-300">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Call to action for full catalog -->
+            <div class="mt-16 text-center">
+                <p class="text-gray-600 mb-6">Looking for more? We have a wide range of premium accessories.</p>
+                <a href="https://wa.me/919222220201?text=Please%20send%20me%20your%20full%20product%20catalog" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-white bg-bunny-red rounded-full hover:bg-red-800 transition-all shadow-md font-bold">
+                    <i class="fab fa-whatsapp text-xl mr-2"></i> Request Full Catalog on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="quality" class="py-20 bg-bunny-light relative border-t-4 border-bunny-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="w-full max-w-md mx-auto relative">
+                         <!-- Decorative background for image -->
+                        <div class="absolute inset-0 bg-bunny-gold rounded-full transform -translate-x-4 translate-y-4 opacity-50"></div>
+                        <img src="image.png" alt="Bunny Quality Seal" class="relative rounded-full shadow-2xl border-8 border-white w-full object-cover aspect-square">
+                    </div>
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-bunny-dark">The Bunny Standard</h2>
+                    <div class="w-16 h-1 bg-bunny-red"></div>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        We stand by our motto: <strong class="text-bunny-red">"Don't compare the price, Compare the quality"</strong>. In a market flooded with cheap alternatives, Bunny Accessories focuses on providing products that look premium, feel durable, and perform exceptionally.
+                    </p>
+                    <ul class="space-y-4 mt-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-bunny-gold flex items-center justify-center text-bunny-dark mt-1">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-bunny-dark">Handpicked Selection</h4>
+                                <p class="text-gray-600">Every product in our inventory is tested for build quality before it reaches you.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-bunny-gold flex items-center justify-center text-bunny-dark mt-1">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-bunny-dark">Dedicated Support</h4>
+                                <p class="text-gray-600">Direct, personalized assistance via WhatsApp for all your inquiries.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-bunny-dark text-bunny-light pt-16 pb-8 border-t-4 border-bunny-red relative bg-texture-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full border-2 border-bunny-gold overflow-hidden">
+                             <img src="image.png" alt="Bunny Logo" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-serif font-bold text-2xl gold-text-gradient uppercase tracking-wider">Bunny</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Premium mobile accessories curated for those who value quality over everything else.</p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="https://www.instagram.com/bunnymumbai?igsh=aGM3cXVwYXF1ZDZy&utm_source=qr" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-bunny-gold hover:bg-bunny-gold hover:text-bunny-dark transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/198rUo3go7/?mibextid=wwXIfr" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-bunny-gold hover:bg-bunny-gold hover:text-bunny-dark transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-serif tracking-wide border-b border-gray-700 pb-2 inline-block">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-bunny-gold transition">Home</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-bunny-gold transition">Collections</a></li>
+                        <li><a href="#quality" class="text-gray-400 hover:text-bunny-gold transition">About Us</a></li>
+                        <li><a href="https://wa.me/919222220201" target="_blank" class="text-gray-400 hover:text-bunny-gold transition">Contact via WhatsApp</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-serif tracking-wide border-b border-gray-700 pb-2 inline-block">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start text-gray-400">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-bunny-gold"></i>
+                            <span>Manzil E Saifiyah (Hira Mahal)<br>1st floor, Office no 1<br>207-215, Kazi Sayed Street<br>Near Carnac Bunder Bridge<br>Mumbai - 400 003</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone-alt mr-3 text-bunny-gold"></i>
+                            <span>+91 92222 20201<br>+91 99309 20201</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope mr-3 text-bunny-gold"></i>
+                            <span>contact@bunnymumbai.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Legal/WhatsApp API Required Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-serif tracking-wide border-b border-gray-700 pb-2 inline-block">Legal</h4>
+                    <p class="text-gray-400 text-sm mb-4">Required information for business compliance and trust.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="privacy-policy.html" class="text-gray-400 hover:text-bunny-gold transition underline decoration-gray-600 underline-offset-4">Privacy Policy</a></li>
+                        <li><a href="terms-and-conditions.html" class="text-gray-400 hover:text-bunny-gold transition underline decoration-gray-600 underline-offset-4">Terms & Conditions</a></li>
+                        <li><a href="refund-policy.html" class="text-gray-400 hover:text-bunny-gold transition underline decoration-gray-600 underline-offset-4">Refund/Return Policy</a></li>
+                        <li><a href="shipping-policy.html" class="text-gray-400 hover:text-bunny-gold transition underline decoration-gray-600 underline-offset-4">Shipping Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; <span id="currentYear"></span> Bunny Accessories. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Designed for quality.</p>
+            </div>
+            <p class="mt-6 text-center text-gray-500 text-xs w-full">SMITOX B2B and Bunny Mobile Accesories are the brands owned and operated by Yash Rameshkumar Jain.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
